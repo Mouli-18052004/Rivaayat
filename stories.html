@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rivayaat – Stories</title>
+  <style>
+    /* --- Reset & Theme --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #fdfbf7; /* beige tone */
+      color: #2f2a24;
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-weight: 600; }
+
+    /* --- Navbar --- */
+    nav {
+      background: #d97706;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #fef3c7; }
+
+    /* --- Hero Section --- */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+
+    /* --- Section Wrapper --- */
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #d97706;
+      margin: 10px auto 0;
+    }
+
+    /* --- Card Grid --- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+    .flip-card { perspective: 1000px; cursor: pointer; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+    }
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .flip-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .flip-back {
+      background: #fffaf3;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .flip-back h3 { margin-bottom: 10px; }
+    .flip-back button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border: none;
+      background: #d97706;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .flip-back button:hover { background: #b45309; }
+
+    /* --- Modal --- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 700px;
+      text-align: left;
+      animation: fadeIn 0.4s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .close-btn {
+      cursor: pointer;
+      float: right;
+      font-size: 22px;
+    }
+    .modal-content h2 { margin-bottom: 15px; color: #d97706; }
+
+    /* --- Back Button --- */
+    .back-home {
+      display: block;
+      text-align: center;
+      margin: 50px auto;
+    }
+    .back-home a {
+      padding: 12px 24px;
+      background: #d97706;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .back-home a:hover { background: #b45309; }
+
+    /* --- Footer --- */
+    footer {
+      background: #111;
+      color: #eee;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    footer a { color: #fbbf24; margin: 0 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Rivayaat</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="recipes.html">Recipes</a></li>
+      <li><a href="handicrafts.html">Handicrafts</a></li>
+      <li><a href="fooditems.html">Food Items</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Stories That Inspire</h1>
+    <p>Discover tales of wisdom, resilience, and heritage from our elders and youth.</p>
+  </div>
+
+  <!-- Stories Section -->
+  <section>
+    <h2 class="section-title">Our Story Vault</h2>
+    <div class="card-grid">
+      <!-- Example Stories (10 total) -->
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="https://img.freepik.com/premium-vector/old-woman-weaving-active-character-cute-grandmother_546897-1339.jpg?w=2000" alt="Story 1"></div>
+        <div class="flip-back"><h3>Grandmother’s Weaving</h3><button onclick="openStory('Grandmother’s Weaving', 'Radha Devi shares how her handmade sarees became a legacy for her village, keeping alive centuries-old weaving patterns.')">Read Story</button></div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="https://i.pinimg.com/originals/90/e6/db/90e6dbe08999dfbb4912b3d28b27196d.png" alt="Story 2"></div>
+        <div class="flip-back"><h3>The Recipe Journal</h3><button onclick="openStory('The Recipe Journal', 'Kiran Singh collected recipes from women in her town for 40 years, now shared online for new generations.')">Read Story</button></div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="https://tse3.mm.bing.net/th/id/OIP.OOclOHEVtTCHNAHmykGi_AHaFm?pid=Api&P=0&h=180" alt="Story 3"></div>
+        <div class="flip-back"><h3>Village Festivals</h3><button onclick="openStory('Village Festivals', 'An elder narrates how festivals once brought the whole community together, with folk music and dance.')">Read Story</button></div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="https://tse1.mm.bing.net/th/id/OIP.5863XNe_-tgR-D6rRbsZEgAAAA?pid=Api&P=0&h=180" alt="Story 4"></div>
+        <div class="flip-back"><h3>The Story of Spices</h3><button onclick="openStory('The Story of Spices', 'How spice traders shaped not only food but also the cultural identity of entire regions.')">Read Story</button></div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="https://static.toiimg.com/imagenext/toiblogs/photo/readersblog/wp-content/uploads/2020/09/chi.png" alt="Story 5"></div>
+        <div class="flip-back"><h3>Childhood Memories</h3><button onclick="openStory('Childhood Memories', 'An elder recalls kite flying and mango picking summers that shaped her childhood.')">Read Story</button></div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="https://cazerin.com/wp-content/uploads/2024/04/Sefa-Bubbels.jpg" alt="Story 6"></div>
+        <div class="flip-back"><h3>Folktales Retold</h3><button onclick="openStory('Folktales Retold', 'Young storytellers retelling folk stories in digital form, ensuring they live forever.')">Read Story</button></div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="http://bp3.blogger.com/_XCzXmZYV2pQ/R2r9m1gAWXI/AAAAAAAAAAc/H7EFZIodsxU/w1200-h630-p-k-no-nu/Jeremiah+Potter%26Clay.jpg" alt="Story 7"></div>
+        <div class="flip-back"><h3>The Potter’s Hands</h3><button onclick="openStory('The Potter’s Hands', 'A family of artisans narrates how clay shaped their lives and culture.')">Read Story</button></div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="https://static.vecteezy.com/system/resources/previews/024/608/403/original/a-grandfather-is-singing-a-nostalgic-song-by-playing-the-piano-vector.jpg" alt="Story 8"></div>
+        <div class="flip-back"><h3>Grandfather’s Music</h3><button onclick="openStory('Grandfather’s Music', 'An old harmonium and folk songs passed down through generations.')">Read Story</button></div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="https://www.wikihow.com/images/9/94/Teach-Handwriting-Step-13-Version-2.jpg" alt="Story 9"></div>
+        <div class="flip-back"><h3>Handwritten Letters</h3><button onclick="openStory('Handwritten Letters', 'Before phones, love and news travelled on paper carried by postmen.')">Read Story</button></div>
+      </div></div>
+
+      <div class="flip-card"><div class="flip-inner">
+        <div class="flip-front"><img src="https://tse2.mm.bing.net/th/id/OIP.1dVuCjJnH8Ts6z1S5AhWbwHaE9?pid=Api&P=0&h=180" alt="Story 10"></div>
+        <div class="flip-back"><h3>Living with Nature</h3><button onclick="openStory('Living with Nature', 'How elders cultivated respect for rivers, trees, and land in daily life.')">Read Story</button></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- Back Button -->
+  <div class="back-home">
+    <a href="index.html">⬅ Back to Home</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Rivayaat | <a href="#">Privacy</a> | <a href="#">Terms</a></p>
+    <p>
+      <a href="#">Facebook</a> |
+      <a href="#">Instagram</a> |
+      <a href="#">Twitter</a>
+    </p>
+  </footer>
+
+  <script>
+    function openStory(title, content) {
+      const modal = document.createElement('div');
+      modal.classList.add('modal');
+      modal.style.display = 'flex';
+      modal.innerHTML = `
+        <div class="modal-content">
+          <span class="close-btn" onclick="this.closest('.modal').remove()">&times;</span>
+          <h2>${title}</h2>
+          <p>${content}</p>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+  </script>
+</body>
+</html>

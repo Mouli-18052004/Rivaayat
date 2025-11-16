@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rivayaat – About Us</title>
+  <style>
+    :root {
+      --bg: #fdfdf6;
+      --primary: #d97706;
+      --accent: #9c6b3d;
+      --card: #fffaf0;
+      --text: #333;
+    }
+
+    /* --- Reset --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-weight: 600; color: #222; }
+
+    /* --- Hero Section --- */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://images.unsplash.com/photo-1524492449090-1a065f6e2038?auto=format&fit=crop&w=1600&q=80')
+        center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      animation: fadeIn 2s ease-out;
+    }
+    .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+    .hero p { max-width: 700px; margin: 0 auto; font-size: 1.2rem; }
+
+    /* --- Section Wrapper --- */
+    section {
+      padding: 70px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: var(--accent);
+      position: relative;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    .section-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* --- NGO Section --- */
+    .ngo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      text-align: center;
+    }
+    .ngo-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 25px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.5s ease;
+    }
+    .ngo-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .ngo-card:hover { transform: scale(1.05); }
+    .ngo-card img {
+      width: 100%;
+      max-height: 100px;
+      object-fit: contain;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease forwards;
+    }
+    .modal-content {
+      background: white;
+      padding: 35px;
+      border-radius: 14px;
+      max-width: 520px;
+      text-align: center;
+      transform: scale(0.8);
+      animation: scaleIn 0.3s ease forwards;
+    }
+    .close-btn {
+      cursor: pointer;
+      float: right;
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    /* --- Flip Cards --- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      transform-style: preserve-3d;
+      transition: transform 0.7s;
+    }
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    .flip-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .flip-back {
+      background: var(--card);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* --- CTA --- */
+    .cta {
+      text-align: center;
+      background: var(--primary);
+      color: white;
+      padding: 60px 25px;
+      border-radius: 16px;
+      margin-top: 50px;
+      animation: fadeIn 1.5s ease-out;
+    }
+    .cta h2 { margin-bottom: 20px; font-size: 2rem; }
+    .cta button {
+      background: white;
+      color: var(--primary);
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .cta button:hover {
+      background: #fef3c7;
+      transform: translateY(-3px);
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: #222;
+      color: #eee;
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    footer a { color: #fbbf24; margin: 0 10px; }
+
+    /* --- Animations --- */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>About Rivayaat</h1>
+    <p>Preserving traditions and connecting generations. Rivayaat bridges NGOs, youth, and elders to create a sustainable cultural ecosystem.</p>
+  </div>
+
+  <!-- NGOs -->
+  <section>
+    <h2 class="section-title">Our NGO Partners</h2>
+    <div class="ngo-grid">
+      <div class="ngo-card" onclick="openModal('NGO A', 'Focused on women empowerment and cultural preservation.')">
+        <img src="https://dummyimage.com/200x100/000/fff&text=NGO+A" alt="NGO A">
+      </div>
+      <div class="ngo-card" onclick="openModal('NGO B', 'Providing skill training and heritage education.')">
+        <img src="https://dummyimage.com/200x100/333/fff&text=NGO+B" alt="NGO B">
+      </div>
+      <div class="ngo-card" onclick="openModal('NGO C', 'Supports elderly artisans with resources and exposure.')">
+        <img src="https://dummyimage.com/200x100/555/fff&text=NGO+C" alt="NGO C">
+      </div>
+      <div class="ngo-card" onclick="openModal('NGO D', 'Youth engagement for heritage preservation.')">
+        <img src="https://dummyimage.com/200x100/777/fff&text=NGO+D" alt="NGO D">
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="ngoModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3 id="ngoTitle"></h3>
+      <p id="ngoDesc"></p>
+    </div>
+  </div>
+
+  <!-- Elders -->
+  <section>
+    <h2 class="section-title">Our Elders</h2>
+    <div class="card-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="https://images.unsplash.com/photo-1581578731548-8e9e9bb2d1db?q=80&w=500" alt="Elder 1">
+          </div>
+          <div class="flip-back">
+            <h3>Radha Devi</h3>
+            <p>Expert in traditional weaving, teaching youth her craft.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=500" alt="Elder 2">
+          </div>
+          <div class="flip-back">
+            <h3>Kiran Singh</h3>
+            <p>Preserves authentic recipes and shares them online.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="https://images.unsplash.com/photo-1542037104354-286813524b92?q=80&w=500" alt="Elder 3">
+          </div>
+          <div class="flip-back">
+            <h3>Mohammed Ali</h3>
+            <p>Crafts traditional pottery and mentors young artisans.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Youth & Creators -->
+  <section>
+    <h2 class="section-title">Youth & Creators</h2>
+    <div class="card-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="https://img.icons8.com/ios-filled/200/student-male.png" alt="Youth">
+          </div>
+          <div class="flip-back">
+            <h3>Youth Volunteers</h3>
+            <p>Learning heritage crafts and storytelling directly from elders.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="https://img.icons8.com/ios-filled/200/handmade.png" alt="Creators">
+          </div>
+          <div class="flip-back">
+            <h3>Creators</h3>
+            <p>Elders as creators, preserving skills and passing them on.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="https://img.icons8.com/ios-filled/200/group.png" alt="Community">
+          </div>
+          <div class="flip-back">
+            <h3>Community</h3>
+            <p>Building bridges across generations through shared culture.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Join With Us</h2>
+    <p>Be part of a movement that honors the past while shaping the future.</p>
+    <button onclick="alert('Thank you for joining Rivayaat!')">Get Involved</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Rivayaat | <a href="#">Privacy</a> | <a href="#">Terms</a></p>
+    <p>
+      <a href="#">Facebook</a> |
+      <a href="#">Instagram</a> |
+      <a href="#">Twitter</a>
+    </p>
+  </footer>
+
+  <script>
+    // Modal Logic
+    function openModal(title, desc) {
+      document.getElementById("ngoTitle").innerText = title;
+      document.getElementById("ngoDesc").innerText = desc;
+      document.getElementById("ngoModal").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("ngoModal").style.display = "none";
+    }
+    window.onclick = function(event) {
+      let modal = document.getElementById("ngoModal");
+      if (event.target === modal) closeModal();
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.section-title, .ngo-card').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

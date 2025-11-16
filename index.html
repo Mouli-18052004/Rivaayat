@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rivayaat – Preserving Heritage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    /* Base & Variables */
+    :root {
+      --bg-color: #f6f1e9;
+      --text-color: #2f2a24;
+      --primary-color: #9c6b3d;
+      --border-color: #d7c7b0;
+      --footer-bg: #eadfce;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+      cursor: none; /* Hide default cursor */
+    }
+    
+    a { text-decoration:none; color:inherit; }
+
+    /* Custom Cursor */
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--primary-color);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      transition: width 0.2s, height 0.2s;
+    }
+
+    body:hover .cursor-dot {
+      width: 24px;
+      height: 24px;
+      background-color: rgba(156, 107, 61, 0.4);
+    }
+    
+    @media (pointer: coarse) {
+        .cursor-dot { display: none; }
+        body { cursor: auto; }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top:0; left:0; width:100%;
+      padding: 1rem 3rem;
+      display:flex; justify-content:space-between; align-items:center;
+      background: rgba(246, 241, 233, 0.6);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      padding: 0.8rem 3rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      display:flex; align-items:center; gap:0.5rem;
+    }
+    .navbar .contact {
+      font-size: 0.9rem;
+      color:var(--text-color);
+      opacity:0.8;
+    }
+
+    /* Hero with Ken Burns slideshow */
+    .hero {
+      height: 100vh;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      color:#fff;
+    }
+    .slideshow {
+      position:absolute; inset:0; z-index:-1;
+      background: #2f2a24;
+    }
+    .slideshow::after { /* Gradient overlay for text readability */
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0.1));
+    }
+
+    .slideshow img {
+      position:absolute; inset:0;
+      width:100%; height:100%; object-fit:cover;
+      opacity:0;
+      transform: scale(1.15);
+      transition:opacity 2s ease-in-out;
+      animation: kenburns 20s infinite;
+    }
+    .slideshow img.active { opacity:1; }
+    .slideshow img:nth-child(2) { animation-name: kenburns-2; }
+    .slideshow img:nth-child(3) { animation-name: kenburns-3; }
+
+    @keyframes kenburns {
+      0% { transform: scale(1.15) translate(0, 0); }
+      100% { transform: scale(1) translate(-5%, 5%); }
+    }
+    @keyframes kenburns-2 {
+      0% { transform: scale(1.15) translate(0, 0); }
+      100% { transform: scale(1) translate(5%, -5%); }
+    }
+    @keyframes kenburns-3 {
+      0% { transform: scale(1.15) translate(0, 0); }
+      100% { transform: scale(1) translate(0, 5%); }
+    }
+    
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem); /* Responsive font size */
+      font-weight:700;
+      margin-bottom:1rem;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom:2rem;
+      text-shadow:0 2px 6px rgba(0,0,0,0.4);
+    }
+    .cta-buttons { display:flex; gap:1rem; }
+    .cta-buttons a {
+      padding:0.8rem 1.6rem;
+      border-radius:30px;
+      background:var(--primary-color);
+      color:#fff;
+      font-weight:500;
+      transition: all 0.3s ease;
+      display: flex; align-items: center; gap: 0.5rem;
+      border: 2px solid transparent;
+    }
+    .cta-buttons a:hover {
+      background: var(--text-color);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .cta-buttons a.secondary {
+        background: transparent;
+        border: 2px solid #fff;
+    }
+    .cta-buttons a.secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Scroll arrow */
+    .scroll-down {
+      position:absolute; bottom:2rem;
+      font-size:2.5rem;
+      animation: float 2.5s infinite ease-in-out;
+      color:#fff;
+      text-shadow:0 2px 6px rgba(0,0,0,0.6);
+    }
+    @keyframes float {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-15px); }
+    }
+
+    /* Sections */
+    section {
+      padding:6rem 2rem;
+      max-width:1100px;
+      margin:auto;
+    }
+    section h2 {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+    section .section-subtitle {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 3rem auto;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: var(--text-color);
+        opacity: 0.9;
+    }
+
+    /* Modern About Section Layout */
+    .about-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 3rem;
+        text-align: left;
+    }
+    .about-layout img {
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        transform: rotate(-3deg);
+    }
+    @media(max-width: 768px) {
+        .about-layout { grid-template-columns: 1fr; }
+        .about-layout img { transform: rotate(0deg); margin-bottom: 2rem; }
+        .about-layout .about-text { text-align: center; }
+    }
+
+    /* Gamified Vault Section */
+    .vault-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    .vault-card {
+        background: var(--footer-bg);
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        transform-style: preserve-3d;
+    }
+    .vault-card:hover {
+        box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        border-color: var(--primary-color);
+    }
+    .vault-card .icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        transform: translateZ(40px);
+    }
+    .vault-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-color);
+        transform: translateZ(30px);
+    }
+    .vault-card p {
+        font-size: 1rem;
+        line-height: 1.5;
+        opacity: 0.8;
+        transform: translateZ(20px);
+    }
+
+    /* Scroll reveal */
+    .fade-in {
+      opacity:0;
+      transform:translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .fade-in.visible {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      background:var(--footer-bg);
+      text-align:center;
+      padding:3rem 1rem;
+      margin-top: 4rem;
+      border-top: 1px solid var(--border-color);
+      color:var(--text-color);
+      font-size:0.9rem;
+    }
+    footer .icons { margin-bottom:1rem; }
+    footer .icons a {
+      margin:0 0.8rem;
+      font-size:1.5rem;
+      cursor:pointer;
+      transition: color 0.3s, transform 0.3s;
+      display: inline-block;
+    }
+    footer .icons a:hover {
+      color:var(--primary-color);
+      transform: translateY(-5px);
+    }
+    /* Show More button */
+.show-more-btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 25px;
+  background: var(--primary-color);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+.show-more-btn:hover {
+  background: var(--text-color);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+
+  <header class="navbar">
+    <a href="#" class="logo"> Rivayaat</a>
+    <div class="contact">
+      <a href="mailto:info@rivayaat.org">info@rivayaat.org</a> | +91 98765XXXX
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="slideshow">
+        <img src="https://th.bing.com/th/id/OIP.K6TVF8cj76k6tl9lA76VsQHaE8?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" class="active" alt="A grand, intricate heritage building">
+        <img src="https://img.freepik.com/premium-photo/handicraft-production-hd-8k-wallpaper-stock-photographic-image_949228-10167.jpg" alt="Colorful spices in a traditional market">
+        <img src="https://th.bing.com/th/id/OIP.l-65edQHFooCaAdcmRqDIwHaE8?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="An elderly person's hands doing craftwork">
+      </div>
+      <h1 class="fade-in">Where Traditions Breathe Into Tommorow
+      </h1>
+      <p class="fade-in">Connecting Generations, Preserving Heritage,Empowering Elders.</p>
+      <div class="cta-buttons fade-in">
+        <a href="#about">Know More <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#vault" class="secondary">Explore Vault <i class="fa-solid fa-gem"></i></a>
+      </div>
+      <div class="scroll-down">↓</div>
+    </section>
+
+    <section id="about">
+      <h2 class="fade-in">About Rivayaat</h2>
+      <div class="about-layout fade-in">
+        <div class="about-text">
+            <p>
+              Rivayaat connects the wisdom of elders with the curiosity of youth. We believe every story, recipe, and piece of art is a thread in the beautiful fabric of our culture.
+              <br><br>
+              Our platform curates these precious threads, keeping our roots alive while inspiring future generations to add their own. Join us in this journey of discovery and preservation.
+            </p>
+            <a href="about.html" class="show-more-btn">Show More</a>
+
+        </div>
+        <img src="https://img.freepik.com/premium-photo/generations-holding-hands-hands-different-generations-clasped-together_974629-201994.jpg?w=2000" alt="Hands of different generations together">
+      </div>
+    </section>
+<section id="vault">
+  <h2 class="fade-in">Heritage Vault</h2>
+  <p class="section-subtitle fade-in">
+    Discover handmade crafts, oral stories, traditional recipes, and cultural treasures.
+    Every piece reflects the heritage and humanity of the people behind it.
+  </p>
+  <div class="vault-grid">
+    <!-- Oral Stories -->
+    <a href="stories.html" class="vault-card fade-in" data-tilt style="text-decoration:none;">
+        <div class="icon">🗣️</div>
+        <h3>Oral Stories</h3>
+        <p>Listen to tales and legends passed down through generations, recorded for eternity.</p>
+    </a>
+    <!-- Handmade Crafts -->
+    <a href="handicrafts.html" class="vault-card fade-in" data-tilt style="text-decoration:none;">
+        <div class="icon">🎨</div>
+        <h3>Handmade Crafts</h3>
+        <p>Explore intricate artistry, from pottery to textiles, complete with the artisan's story.</p>
+    </a>
+    <!-- Recipes -->
+    <a href="recipes.html" class="vault-card fade-in" data-tilt style="text-decoration:none;">
+        <div class="icon">🍲</div>
+        <h3>Timeless Recipes</h3>
+        <p>Taste history with family recipes that carry the flavor of tradition and love.</p>
+    </a>
+    <!-- Food Items -->
+    <a href="fooditems.html" class="vault-card fade-in" data-tilt style="text-decoration:none;">
+        <div class="icon">🥗</div>
+        <h3>Food Items</h3>
+        <p>Explore authentic snacks, sweets, and traditional food prepared with love by elders.</p>
+    </a>
+    <!-- Workshop -->
+    <a href="workshop.html" class="vault-card fade-in" data-tilt style="text-decoration:none;">
+        <div class="icon">🛠️</div>
+        <h3>Workshops</h3>
+        <p>Join hands-on sessions where elders teach crafts, cooking, and cultural skills.</p>
+    </a>
+    <!-- Meet-ups -->
+    <a href="meet.html" class="vault-card fade-in" data-tilt style="text-decoration:none;">
+        <div class="icon">🤝</div>
+        <h3>Community Meet-ups</h3>
+        <p>Connect across generations in virtual or in-person gatherings to share and learn.</p>
+    </a>
+  </div>
+</section>
+
+
+  <footer>
+    <div class="icons">
+      <a href="#"><i class="fas fa-globe"></i></a>
+      <a href="mailto:info@rivayaat.org"><i class="fas fa-envelope"></i></a>
+      <a href="tel:+919876543210"><i class="fas fa-phone"></i></a>
+    </div>
+    © 2025 Rivayaat • Made with ❤️ for preserving heritage
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // --- Custom Cursor ---
+      const cursorDot = document.querySelector('.cursor-dot');
+      window.addEventListener('mousemove', (e) => {
+        cursorDot.style.left = e.clientX + 'px';
+        cursorDot.style.top = e.clientY + 'px';
+      });
+
+      // --- Navbar Scroll Effect ---
+      const navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // --- Background Slideshow ---
+      const slides = document.querySelectorAll('.slideshow img');
+      let currentIndex = 0;
+      const slideInterval = 5000;
+
+      function nextSlide() {
+        slides[currentIndex].classList.remove('active');
+        slides[currentIndex].style.animation = 'none'; // Reset animation
+        void slides[currentIndex].offsetWidth; // Trigger reflow
+
+        currentIndex = (currentIndex + 1) % slides.length;
+        
+        slides[currentIndex].classList.add('active');
+        slides[currentIndex].style.animation = ''; // Re-enable animation
+      }
+      setInterval(nextSlide, slideInterval);
+
+
+      // --- Fade-in on Scroll ---
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            // Add a slight delay to each observed element
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, i * 100);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+
+      // --- 3D Card Tilt Effect ---
+      const cards = document.querySelectorAll('.vault-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+
+          const rotateX = -y / 20; // Control tilt intensity
+          const rotateY = x / 20;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

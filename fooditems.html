@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rivayaat – Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { bg:'#f6f1e9', sand:'#eadfce', clay:'#d7c7b0', ink:'#2f2a24', accent:'#9c6b3d' },
+          boxShadow:{ soft:'0 8px 24px rgba(0,0,0,0.06)' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bg text-ink">
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-20 bg-bg/95 backdrop-blur border-b border-clay shadow-soft">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="text-xl font-semibold text-accent">Rivayaat</a>
+      <nav class="flex gap-6 text-sm font-medium">
+        <a href="handicrafts.html" class="text-accent">Handicrafts</a>
+        <a href="stories.html" class="hover:text-accent">Stories</a>
+        <a href="recipes.html" class="hover:text-accent">Recipes</a>
+        <a href="fooditems.html" class="hover:text-accent">Food Items</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-8">Marketplace</h1>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+      <!-- Cards -->
+      <div class="rounded-xl bg-white shadow-soft overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1605487907781-8b63f039a0d0?q=80&w=600" class="h-40 w-full object-cover">
+        <div class="p-4"><h3 class="font-semibold">Clay Pot</h3><p class="text-sm text-ink/70">Handmade Matki</p><p class="mt-2 font-medium">₹450</p></div>
+      </div>
+      <div class="rounded-xl bg-white shadow-soft overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=600" class="h-40 w-full object-cover">
+        <div class="p-4"><h3 class="font-semibold">Jute Bag</h3><p class="text-sm text-ink/70">Eco-friendly Tote</p><p class="mt-2 font-medium">₹800</p></div>
+      </div>
+      <div class="rounded-xl bg-white shadow-soft overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?q=80&w=600" class="h-40 w-full object-cover">
+        <div class="p-4"><h3 class="font-semibold">Beaded Necklace</h3><p class="text-sm text-ink/70">Handcrafted Jewelry</p><p class="mt-2 font-medium">₹1200</p></div>
+      </div>
+      <div class="rounded-xl bg-white shadow-soft overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1596815069310-508cd1f06c62?q=80&w=600" class="h-40 w-full object-cover">
+        <div class="p-4"><h3 class="font-semibold">Wooden Toy</h3><p class="text-sm text-ink/70">Hand-carved for kids</p><p class="mt-2 font-medium">₹650</p></div>
+      </div>
+      <div class="rounded-xl bg-white shadow-soft overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1581090700227-4c4c581b1d4c?q=80&w=600" class="h-40 w-full object-cover">
+        <div class="p-4"><h3 class="font-semibold">Wool Shawl</h3><p class="text-sm text-ink/70">Himalayan Warmth</p><p class="mt-2 font-medium">₹2200</p></div>
+      </div>
+      <div class="rounded-xl bg-white shadow-soft overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=600" class="h-40 w-full object-cover">
+        <div class="p-4"><h3 class="font-semibold">Brass Lamp</h3><p class="text-sm text-ink/70">Traditional Diya</p><p class="mt-2 font-medium">₹950</p></div>
+      </div>
+      <div class="rounded-xl bg-white shadow-soft overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1604328698692-b2b7cbb5ac75?q=80&w=600" class="h-40 w-full object-cover">
+        <div class="p-4"><h3 class="font-semibold">Terracotta Vase</h3><p class="text-sm text-ink/70">Village Pottery</p><p class="mt-2 font-medium">₹1100</p></div>
+      </div>
+      <div class="rounded-xl bg-white shadow-soft overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1560067174-89494d51d35c?q=80&w=600" class="h-40 w-full object-cover">
+        <div class="p-4"><h3 class="font-semibold">Handloom Scarf</h3><p class="text-sm text-ink/70">Ethnic Weave</p><p class="mt-2 font-medium">₹1350</p></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-sand mt-12"><div class="max-w-6xl mx-auto px-4 py-6 text-sm text-ink/70">© 2025 Rivayaat Heritage Vault</div></footer>
+</body>
+</html>
